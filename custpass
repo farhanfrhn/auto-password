@@ -1,0 +1,41 @@
+import random
+
+# Get user input from terminal
+names_input = input("Enter names (comma-separated): ")
+numbers_input = input("Enter digits (e.g., 1234567890): ")
+symbols_input = input("Enter symbols (e.g., #@): ")
+count_input = input("How many passwords to generate? ")
+
+# Parse inputs
+names = [name.strip() for name in names_input.split(",") if name.strip()]
+numbers = list(numbers_input.strip())
+symbols = list(symbols_input.strip())
+
+# Validate count
+try:
+    count = int(count_input)
+    if count <= 0:
+        raise ValueError
+except ValueError:
+    print("Invalid number entered. Using default of 500.")
+    count = 1000
+
+def generate_passwords(names, numbers, symbols, count=500):
+    passwords = set()
+    while len(passwords) < count:
+        parts = []
+        parts.append(random.choice(names))
+        parts.append(random.choice(names))
+        parts.append(''.join(random.choices(numbers, k=random.randint(1, 4))))
+        parts.append(random.choice(symbols))
+        random.shuffle(parts)
+        passwords.add(''.join(parts))
+    return list(passwords)
+
+print("\nHere are the passwords generated:\n")
+password_list = generate_passwords(names, numbers, symbols, count)
+for pwd in password_list:
+    print(pwd)
+    
+print("\nthis code is written by:=ghost✨")
+
